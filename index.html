@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>Хлебна Фабрика</title>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css" type="text/css">
+</head>
+<body>
+
+	<!-- LOADER -->
+	<div id="loader">
+		<div class="bread"></div>
+	</div>
+
+	<!-- PAGE WRAPPER -->
+	<div id="page">
+
+		<!-- HEADER -->
+		<div class="header">
+			<div>
+				<a href="index.html" id="logo"><img src="images/logo.png" alt="лого"></a>
+				<ul>
+					<li class="selected"><a href="index.html">Начало</a></li>
+					<li><a href="about.html">За нас</a></li>
+					<li><a href="blog.html">Блог</a></li>
+					<li><a href="menu.html">Меню</a></li>
+					<li><a href="contact.html">Контакт</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<!-- HERO SECTION -->
+		<div class="hero hidden">
+			<h1>Прясно изпечен хляб всеки ден</h1>
+			<p>Традиция, вкус и качество от нашата пекарна</p>
+			<a href="menu.html">Виж менюто</a>
+		</div>
+
+		<!-- CONTENT -->
+		<div class="content">
+			<h2 style="text-align:center;" class="hidden">Нашите категории</h2>
+
+			<ul>
+				<li class="hidden">
+					<a href="menu.html"><img src="images/traditional.jpg" alt="Традиционни"></a>
+					<h3>Традиционни</h3>
+					<p>Класически рецепти с автентичен вкус</p>
+				</li>
+				<li class="hidden">
+					<a href="menu.html"><img src="images/collection.jpg" alt="Колекция"></a>
+					<h3>Колекция</h3>
+					<p>Специални предложения и уникални комбинации</p>
+				</li>
+				<li class="hidden">
+					<a href="menu.html"><img src="images/favorites.jpg" alt="Любими"></a>
+					<h3>Любими</h3>
+					<p>Най-предпочитаните от нашите клиенти</p>
+				</li>
+			</ul>
+
+			<ul>
+				<li class="hidden">
+					<a href="menu.html"><img src="images/loafs.jpg" alt="Хлябове"></a>
+					<h3>Хлябове</h3>
+				</li>
+				<li class="hidden">
+					<a href="menu.html"><img src="images/sandwiches.jpg" alt="Сандвичи"></a>
+					<h3>Сандвичи</h3>
+				</li>
+				<li class="hidden">
+					<a href="menu.html"><img src="images/croissants.jpg" alt="Кроасани"></a>
+					<h3>Кроасани</h3>
+				</li>
+			</ul>
+		</div>
+
+		<!-- FOOTER -->
+		<div class="footer">
+			<p>© 2026 Хлебна фабрика | Всички права запазени</p>
+		</div>
+
+	</div>
+
+	<!-- JS -->
+	<script>
+		// Hide loader
+		window.addEventListener("load", () => {
+			document.getElementById("loader").style.display = "none";
+			document.getElementById("page").classList.add("show");
+		});
+
+		// Smooth page fade
+		document.querySelectorAll("a").forEach(link => {
+			link.addEventListener("click", function(e) {
+				if (this.href && this.href.includes(window.location.origin)) {
+					e.preventDefault();
+					document.getElementById("page").classList.remove("show");
+					setTimeout(() => { window.location = this.href; }, 300);
+				}
+			});
+		});
+
+		// Scroll-triggered animations
+		const observer = new IntersectionObserver(entries => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) entry.target.classList.add('show');
+			});
+		});
+		document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+	</script>
+
+</body>
+</html>
